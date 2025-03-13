@@ -1,5 +1,19 @@
 This page documents known commands used to build historic versions of Gleam.
 
+###### Running any gleam version with any rust release.
+
+You can override the inputs of both `gleam` and `rust-manifest` to any version you might need.
+Just replace `v1.9.1` with any Gleam commit,branch,release. And `1.85.0` with any stable rust version.
+
+```bash
+nix run github:vic/gleam-nix \
+   --override-input gleam github:gleam-lang/gleam/v1.9.1 \
+   --override-input rust-manifest file+https://static.rust-lang.org/dist/channel-rust-1.85.0.toml \
+   -- --version
+```
+
+
+------
 
 # v1.4.0 -> v1.9.1
 
